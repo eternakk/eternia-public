@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eternia First Place Demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5f1e8;
+        --muted: #b7c1b4;
+        --line: rgba(245, 241, 232, 0.18);
+        --panel: rgba(9, 15, 18, 0.74);
+        --deep: #071014;
+        --river: #8be2ff;
+        --gold: #f2c766;
+        --leaf: #7ec58a;
+        --rose: #e9a4a5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 28% 18%, rgba(139, 226, 255, 0.16), transparent 30%),
+          radial-gradient(circle at 72% 20%, rgba(242, 199, 102, 0.15), transparent 28%),
+          linear-gradient(180deg, #061015 0%, #0d171b 42%, #142019 100%);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+        gap: 28px;
+        padding: 32px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        border-radius: 8px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      }
+
+      .copy {
+        padding: 28px;
+        align-self: start;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(44px, 8vw, 76px);
+        font-weight: 500;
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        margin: 18px 0 24px;
+        color: #d8ded4;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .field {
+        display: grid;
+        gap: 10px;
+        margin: 22px 0;
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--ink);
+        padding: 14px;
+        font: inherit;
+        line-height: 1.45;
+      }
+
+      textarea:focus {
+        outline: 2px solid rgba(139, 226, 255, 0.45);
+        outline-offset: 2px;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        border: 1px solid rgba(242, 199, 102, 0.65);
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ffe19a, #c98e34);
+        color: #211307;
+        cursor: default;
+        font: inherit;
+        font-weight: 800;
+        padding: 12px 16px;
+      }
+
+      .ghost {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--ink);
+      }
+
+      .note {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .world {
+        position: relative;
+        min-height: calc(100vh - 64px);
+        overflow: hidden;
+      }
+
+      .sky {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 12%, rgba(255, 230, 178, 0.22), transparent 16%),
+          radial-gradient(circle at 20% 36%, rgba(139, 226, 255, 0.14), transparent 18%),
+          linear-gradient(180deg, rgba(7, 16, 20, 0.2), rgba(9, 12, 18, 0.8));
+      }
+
+      .stars,
+      .particles {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle, rgba(255, 255, 255, 0.74) 0 1px, transparent 1.5px),
+          radial-gradient(circle, rgba(139, 226, 255, 0.55) 0 1px, transparent 1.5px);
+        background-position: 20px 34px, 90px 110px;
+        background-size: 120px 150px, 190px 230px;
+        opacity: 0.42;
+      }
+
+      .particles {
+        animation: drift 18s linear infinite;
+        opacity: 0.28;
+      }
+
+      .land {
+        position: absolute;
+        left: -4%;
+        right: -4%;
+        bottom: -6%;
+        height: 34%;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(126, 197, 138, 0.5), transparent 38%),
+          linear-gradient(180deg, #1c402d, #0f261c);
+        border-top: 1px solid rgba(126, 197, 138, 0.44);
+        transform: skewY(-2deg);
+      }
+
+      .river {
+        position: absolute;
+        left: 7%;
+        right: 16%;
+        bottom: 18%;
+        height: 96px;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent),
+          linear-gradient(180deg, rgba(199, 246, 255, 0.92), rgba(62, 173, 220, 0.5));
+        box-shadow: 0 0 44px rgba(139, 226, 255, 0.42), inset 0 0 32px rgba(255, 255, 255, 0.42);
+        transform: rotate(-8deg);
+      }
+
+      .door {
+        position: absolute;
+        right: 16%;
+        bottom: 27%;
+        width: 98px;
+        height: 170px;
+        border: 1px solid rgba(255, 230, 178, 0.9);
+        border-radius: 46px 46px 8px 8px;
+        background:
+          radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.8), transparent 8%),
+          linear-gradient(180deg, #ffe8a8, #bc7e24);
+        box-shadow: 0 0 60px rgba(242, 199, 102, 0.55);
+      }
+
+      .fish {
+        position: absolute;
+        width: 32px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #fff, var(--river));
+        box-shadow: 0 0 16px rgba(139, 226, 255, 0.75);
+        animation: swim 7s ease-in-out infinite;
+      }
+
+      .fish::after {
+        content: "";
+        position: absolute;
+        right: -10px;
+        top: 3px;
+        border: 5px solid transparent;
+        border-left-color: var(--river);
+      }
+
+      .fish.one {
+        left: 26%;
+        bottom: 33%;
+      }
+
+      .fish.two {
+        left: 42%;
+        bottom: 29%;
+        animation-delay: -2s;
+        transform: scale(0.78);
+      }
+
+      .fish.three {
+        left: 56%;
+        bottom: 35%;
+        animation-delay: -4s;
+        transform: scale(0.92);
+      }
+
+      .summary {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: 24px;
+        padding: 18px;
+      }
+
+      .summary h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        letter-spacing: 0;
+      }
+
+      .summary p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #e8efe2;
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translateY(0);
+        }
+
+        to {
+          transform: translateY(-48px);
+        }
+      }
+
+      @keyframes swim {
+        0%, 100% {
+          transform: translateX(0) translateY(0);
+        }
+
+        50% {
+          transform: translateX(54px) translateY(-10px);
+        }
+      }
+
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
+
+        .world {
+          min-height: 620px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="copy panel" aria-labelledby="title">
+        <p class="eyebrow">Private symbolic worldbuilding</p>
+        <h1 id="title">Eternia</h1>
+        <p class="lede">
+          Write a thought or dream. See it become a symbolic place. Keep raw source text private by default.
+        </p>
+
+        <div class="field">
+          <label for="idea">Private idea</label>
+          <textarea id="idea" readonly>I dreamed of a river of diamond where my thoughts became fish.</textarea>
+        </div>
+
+        <div class="action-row" aria-label="Demo actions">
+          <button type="button">Vision Preview</button>
+          <button class="ghost" type="button">Manifest Place</button>
+        </div>
+
+        <p class="note">
+          Static public demo. No API calls, providers, local model runtime, memory writes, law execution, rollback, or
+          world mutation.
+        </p>
+      </section>
+
+      <section class="world panel" aria-label="Symbolic place preview">
+        <div class="sky"></div>
+        <div class="stars"></div>
+        <div class="particles"></div>
+        <div class="land"></div>
+        <div class="river"></div>
+        <div class="door"></div>
+        <div class="fish one"></div>
+        <div class="fish two"></div>
+        <div class="fish three"></div>
+
+        <div class="summary panel">
+          <h2>Crystalline River of Thought</h2>
+          <p>
+            A mythic twilight place where clear water, living idea-fish, and symbolic particles move without exposing
+            the private dream text.
+          </p>
+          <div class="chips">
+            <span class="chip">raw text private</span>
+            <span class="chip">symbolic summary</span>
+            <span class="chip">dynamic revisit</span>
+            <span class="chip">place, not marker</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
