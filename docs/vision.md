@@ -17,4 +17,12 @@ The public wedge is simple:
 The long-term vision is larger: a mythologic lawful reality where symbolic places, rituals, memory, learning, and
 co-evolution remain bounded by consent, provenance, review, and reversibility.
 
-This public repo shows the experience direction. It does not expose the private runtime or authority machinery.
+The current private product proof is First Place, Revisit, My Places, and the P5 mythic-place pipeline: private input
+can become a reviewed symbolic place, persist as place state, and be revisited without turning the original private text
+into public content.
+
+Model Lab work is moving toward better interpretation and retrieval, but it remains evidence-only in the private repo.
+It is not public product runtime and does not grant model, vector-store, memory, state, law, rollback, or world authority.
+
+This public repo shows the experience direction. It does not expose the private runtime, private data handling, or
+authority machinery.
